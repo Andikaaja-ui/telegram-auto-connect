@@ -82,7 +82,9 @@ def _print_message(msg, show_chat=False):
 def _get_client():
     api_id, api_hash = config.get_api_credentials()
     session_path = config.get_session_path()
-    client = TelegramClient(str(session_path), api_id, api_hash)
+    client = TelegramClient(
+        str(session_path), api_id, api_hash, proxy=config.get_proxy()
+    )
     return client
 
 
