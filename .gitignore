@@ -1,0 +1,11 @@
+# Kredensial & session — JANGAN PERNAH di-commit
+*.session
+.session
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
