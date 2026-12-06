@@ -15,6 +15,7 @@ Session Telethon disimpan di ~/.config/telegram-auto-connect/session.session
 import os
 import stat
 from pathlib import Path
+from urllib.parse import urlparse
 
 SESSION_DIR = Path.home() / ".config" / "telegram-auto-connect"
 SESSION_NAME = "session"
@@ -59,6 +60,34 @@ def get_api_credentials():
     except ValueError:
         raise ConfigError("TELEGRAM_API_ID harus angka (lihat https://my.telegram.org).")
     return api_id, api_hash
+
+
+def get_proxy():
+    """Kembalikan tuple proxy Telethon ("http", host, port, True, user, pass)
+    atau None kalau tidak ada proxy yang dikonfigurasi.
+
+    Sumber: TELEGRAM_PROXY dulu, kalau kosong pakai https_proxy/HTTP_PROXY
+    dari environment (mis. proxy egress VM/server). Nilai proxy (termasuk
+    password-nya) TIDAK PERNAH dicetak atau ditulis ke file — hanya dibaca
+    dari environment saat proses jalan.
+    """
+    raw = (
+        os.environ.get("TELEGRAM_PROXY")
+        or os.environ.get("https_proxy")
+        or os.environ.get("HTTPS_PROXY")
+        or os.environ.get("HTTP_PROXY")
+        or os.environ.get("http_proxy")
+        or ""
+    ).strip()
+    if not raw:
+        return None
+    try:
+        u = urlparse(raw)
+    except ValueError:
+        return None
+    if not u.hostname or not u.port:
+        return None
+    return ("http", u.hostname, u.port, True, u.username, u.password)
 
 
 def get_session_path():
