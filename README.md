@@ -121,6 +121,13 @@ Waktu pesan ditampilkan dalam **WIB**.
 - Script ini **read-only**. Kalau ada yang memintamu menjalankan versi
   yang bisa mengirim pesan/transfer/klik tombol atas nama kamu, jangan
   jalankan sebelum membaca kodenya dan memahami apa yang dikirim.
+- **Koneksi langsung (MTProto) diblokir?** Di sebagian jaringan (mis.
+  server/VM yang memaksa semua trafik lewat proxy), koneksi TCP langsung
+  ke server Telegram bisa di-reset. Script ini otomatis memakai proxy
+  dari environment (`https_proxy`) kalau ada, atau set sendiri:
+  `TELEGRAM_PROXY=http://user:pass@host:port` di `.env`. Butuh paket
+  `python-socks` (sudah ada di `requirements.txt`). Nilai proxy tidak
+  pernah ditulis ke file apa pun.
 
 ## Struktur file
 
