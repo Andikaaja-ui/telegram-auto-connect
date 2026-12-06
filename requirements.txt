@@ -1,1 +1,1 @@
-telethon~=1.46
+telethon~=1.46python-socks
